@@ -1,0 +1,733 @@
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --accent: #8b5cf6;
+  --dark: #111827;
+  --gray-800: #1f2937;
+  --gray-700: #374151;
+  --gray-600: #4b5563;
+  --gray-500: #6b7280;
+  --gray-300: #d1d5db;
+  --gray-200: #e5e7eb;
+  --gray-100: #f3f4f6;
+  --white: #ffffff;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body { 
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; 
+  background: linear-gradient(135deg, #f0f4fd 0%, #e6effd 100%);
+  padding: 1.5rem;
+  color: var(--gray-800);
+}
+
+.wrap { 
+  max-width: 950px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.tabs { 
+  display: flex; 
+  gap: 10px; 
+  margin-bottom: 2rem; 
+  flex-wrap: wrap; 
+  background: var(--gray-100);
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.tab { 
+  padding: 10px 20px; 
+  border-radius: 8px; 
+  border: none;
+  background: transparent; 
+  color: var(--gray-600); 
+  cursor: pointer; 
+  font-size: 15px; 
+  font-weight: 600; 
+  transition: all 0.25s ease; 
+}
+
+.tab.active { 
+  background: var(--primary); 
+  color: white; 
+  box-shadow: var(--shadow-sm);
+}
+
+.tab:hover:not(.active) { 
+  background: rgba(37, 99, 235, 0.1); 
+  color: var(--primary-dark); 
+}
+
+.day-card { 
+  display: none; 
+  animation: fadeIn 0.4s ease;
+}
+
+.day-card.active { 
+  display: block; 
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-header { 
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.day-title { 
+  font-size: 22px; 
+  font-weight: 700; 
+  color: var(--dark); 
+}
+
+.day-subtitle { 
+  font-size: 15px; 
+  color: var(--gray-500); 
+  margin-top: 6px; 
+}
+
+.muscles { 
+  display: flex; 
+  gap: 8px; 
+  flex-wrap: wrap; 
+  margin-top: 14px; 
+}
+
+.muscle-tag { 
+  font-size: 12px; 
+  padding: 4px 12px; 
+  border-radius: 20px; 
+  font-weight: 600; 
+}
+
+.tag-green { background: rgba(16, 185, 129, 0.15); color: #065f46; }
+.tag-blue { background: rgba(37, 99, 235, 0.15); color: #1e40af; }
+.tag-amber { background: rgba(245, 158, 11, 0.15); color: #92400e; }
+.tag-pro { background: rgba(139, 92, 246, 0.15); color: #5b21b6; }
+
+.stats { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 12px; 
+  margin-bottom: 1.8rem; 
+}
+
+.stat { 
+  background: var(--gray-100); 
+  border-radius: var(--radius-sm); 
+  padding: 14px 10px; 
+  text-align: center; 
+  border-left: 4px solid var(--primary);
+}
+
+.stat-val { font-size: 20px; font-weight: 700; color: var(--dark); }
+.stat-label { font-size: 12px; color: var(--gray-500); margin-top: 3px; }
+
+.section-title { 
+  font-size: 14px; 
+  font-weight: 700; 
+  color: var(--gray-600); 
+  text-transform: uppercase; 
+  letter-spacing: 0.06em; 
+  margin-bottom: 12px; 
+}
+
+.exercise-list { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+}
+
+.exercise { 
+  background: var(--white); 
+  border-radius: var(--radius); 
+  padding: 18px; 
+  border: 1px solid var(--gray-200); 
+  display: flex; 
+  gap: 18px; 
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
+  flex-wrap: wrap;
+}
+
+.exercise:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.ex-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--gray-200);
+  flex-shrink: 0;
+  background: #f9fafb;
+}
+
+.ex-num { 
+  width: 32px; 
+  height: 32px; 
+  border-radius: 50%; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  font-size: 13px; 
+  font-weight: 700; 
+  flex-shrink: 0; 
+}
+
+.ex-body { 
+  flex: 1; 
+  min-width: 240px;
+}
+
+.ex-name { font-size: 16px; font-weight: 600; color: var(--dark); }
+.ex-detail { font-size: 14px; color: var(--gray-600); margin-top: 4px; }
+.ex-tip { font-size: 12px; color: var(--gray-500); margin-top: 6px; font-style: italic; }
+.ex-sets { font-size: 15px; font-weight: 700; color: var(--primary); white-space: nowrap; padding-top: 2px; }
+
+.divider { height: 1px; background: var(--gray-200); margin: 1.5rem 0; }
+
+.tip-box { 
+  background: rgba(16, 185, 129, 0.1); 
+  border-radius: var(--radius); 
+  padding: 14px 16px; 
+  margin-top: 1.5rem; 
+  border-left: 4px solid var(--success);
+}
+
+.tip-box p { font-size: 14px; color: #065f46; line-height: 1.5; }
+
+.rest-card { 
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-radius: var(--radius); 
+  padding: 2.5rem; 
+  border: none; 
+  text-align: center; 
+  box-shadow: var(--shadow-sm);
+}
+
+.rest-icon { font-size: 40px; margin-bottom: 12px; }
+.rest-title { font-size: 18px; font-weight: 700; color: var(--dark); }
+.rest-text { font-size: 15px; color: var(--gray-600); margin-top: 10px; line-height: 1.7; }
+</style>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showDay(0)">Día 1</button>
+    <button class="tab" onclick="showDay(1)">Día 2</button>
+    <button class="tab" onclick="showDay(2)">Día 3</button>
+    <button class="tab" onclick="showDay(3)">Día 4</button>
+    <button class="tab" onclick="showDay(4)">Descanso</button>
+  </div>
+
+  <!-- DÍA 1 - Pecho y tríceps -->
+  <div class="day-card active" id="day-0">
+    <div class="day-header">
+      <div class="day-title">Día 1 — Pecho-Hombro-Triceps</div>
+      <div class="day-subtitle">Lunes · Empuje superior</div>
+      <div class="muscles">
+        <span class="muscle-tag tag-blue">Pectoral mayor</span>
+        <span class="muscle-tag tag-blue">Pectoral menor</span>
+        <span class="muscle-tag tag-pro">Tríceps</span>
+        <span class="muscle-tag tag-pro">Hombro anterior</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-val">6</div><div class="stat-label">ejercicios</div></div>
+      <div class="stat"><div class="stat-val">~55</div><div class="stat-label">minutos</div></div>
+      <div class="stat"><div class="stat-val">90s</div><div class="stat-label">descanso</div></div>
+    </div>
+
+    <div class="section-title">Calentamiento (5 min)</div>
+    <div class="exercise">
+      <div class="ex-num" style="background:var(--accent);color:white">C</div>
+      <img class="ex-img" src="img/hombro.jpg" alt="Calentamiento">
+      <div class="ex-body">
+        <div class="ex-name">Rotaciones de hombro + movilidad de pecho</div>
+        <div class="ex-detail">5 minutos · cardio ligero o caminata inclinada</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Trabajo principal</div>
+    <div class="exercise-list">
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">1</div>
+        <img class="ex-img" src="img/press banca.jpg" alt="Press de banca">
+        <div class="ex-body">
+          <div class="ex-name">Press de banca con barra o mancuernas</div>
+          <div class="ex-detail">Ejercicio principal — pecho completo</div>
+          <div class="ex-tip">Bajar lentamente, codos a 45°, no rebotar en el pecho</div>
+        </div>
+        <div class="ex-sets">3× 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">2</div>
+        <img class="ex-img" src="img/peck.jpg" alt="Press inclinado">
+        <div class="ex-body">
+          <div class="ex-name">Peck Deck</div>
+          <div class="ex-detail">Pecho superior · banco a 30–45°</div>
+          <div class="ex-tip">Mantener la espalda apoyada, no arquear</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">3</div>
+        <img class="ex-img" src="img/militar.jpg" alt="Press inclinado">
+        <div class="ex-body">
+          <div class="ex-name">Press militar</div>
+          <div class="ex-detail">Pecho superior · banco a 30–45°</div>
+          <div class="ex-tip">Mantener la espalda apoyada, no arquear</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">4</div>
+        <img class="ex-img" src="img/hom.webp">
+        <div class="ex-body">
+          <div class="ex-name">Elevaciones laterales</div>
+          <div class="ex-detail">Aislamiento de pecho · banco plano</div>
+          <div class="ex-tip">Ligera curva en el codo, no bajar demasiado</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--accent);color:white">5</div>
+        <img class="ex-img" src="img/fondos.jpg" alt="Fondos">
+        <div class="ex-body">
+          <div class="ex-name">Fondos en paralelas o banco</div>
+          <div class="ex-detail">Tríceps y pecho inferior</div>
+          <div class="ex-tip">Si es difícil, usar banco con pies en el suelo</div>
+        </div>
+        <div class="ex-sets">3 × 10</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--accent);color:white">6</div>
+        <img class="ex-img" src="img/TRICEPS.jpg" alt="Extensión tríceps polea">
+        <div class="ex-body">
+          <div class="ex-name">Extensiones de tríceps en polea alta</div>
+          <div class="ex-detail">Tríceps completo · codo fijo al costado</div>
+          <div class="ex-tip">Contraer al final del movimiento</div>
+        </div>
+        <div class="ex-sets">3 × 15</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--accent);color:white">7</div>
+        <img class="ex-img" src="img/press frnaces.jpg" alt="Press francés">
+        <div class="ex-body">
+          <div class="ex-name">Press francés con barra EZ</div>
+          <div class="ex-detail">Tríceps largo · banco plano</div>
+          <div class="ex-tip">Bajar a la frente, codos apuntando al techo</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+    </div>
+    <div class="tip-box"><p><strong>Consejo del día:</strong> Concéntrate en sentir el pecho trabajar. Si no lo sientes, reduce el peso y ajusta la técnica.</p></div>
+  </div>
+
+  <!-- DÍA 2 - Espalda y bíceps -->
+  <div class="day-card" id="day-1">
+    <div class="day-header">
+      <div class="day-title">Día 2 — Espalda y bíceps</div>
+      <div class="day-subtitle">Martes · Jalón superior</div>
+      <div class="muscles">
+        <span class="muscle-tag tag-green">Dorsal ancho</span>
+        <span class="muscle-tag tag-green">Trapecio</span>
+        <span class="muscle-tag tag-green">Romboides</span>
+        <span class="muscle-tag tag-amber">Bíceps</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-val">6</div><div class="stat-label">ejercicios</div></div>
+      <div class="stat"><div class="stat-val">~55</div><div class="stat-label">minutos</div></div>
+      <div class="stat"><div class="stat-val">90s</div><div class="stat-label">descanso</div></div>
+    </div>
+
+    <div class="section-title">Calentamiento (5 min)</div>
+    <div class="exercise">
+      <div class="ex-num" style="background:var(--accent);color:white">C</div>
+      <img class="ex-img" src="img/remo.jpg"Calentamiento">
+      <div class="ex-body">
+        <div class="ex-name">Remo con peso ligero + apertura de hombros</div>
+        <div class="ex-detail">5 minutos activando la espalda alta</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Trabajo principal</div>
+    <div class="exercise-list">
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">1</div>
+        <img class="ex-img" src="img/jalon.jpg"Jalón al pecho">
+        <div class="ex-body">
+          <div class="ex-name">Jalón al pecho en polea (o dominadas asistidas)</div>
+          <div class="ex-detail">Dorsal ancho · agarre prono, ancho</div>
+          <div class="ex-tip">Llevar la barra al pecho, no al cuello. Pecho arriba.</div>
+        </div>
+        <div class="ex-sets">4 × 10</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">2</div>
+        <img class="ex-img" src="img/12361201.avif"Remo un brazo">
+        <div class="ex-body">
+          <div class="ex-name">Remo con barra o mancuerna (un brazo)</div>
+          <div class="ex-detail">Grosor de espalda · romboides y trapecio</div>
+          <div class="ex-tip">Jalar el codo hacia atrás, no la mano</div>
+        </div>
+        <div class="ex-sets">4 × 10</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">3</div>
+        <img class="ex-img" src="img/images (1).jpg"Remo polea">
+        <div class="ex-body">
+          <div class="ex-name">Remo en polea baja (agarre neutro)</div>
+          <div class="ex-detail">Espalda media · sentado, espalda recta</div>
+          <div class="ex-tip">No redondear la espalda baja al final</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">4</div>
+        <img class="ex-img" src="img/pullover.gif"Pull-over">
+        <div class="ex-body">
+          <div class="ex-name">Pull-over con mancuerna</div>
+          <div class="ex-detail">Dorsal y serrato · banco plano</div>
+          <div class="ex-tip">Mantener los brazos casi rectos, movimiento controlado</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--warning);color:white">5</div>
+        <img class="ex-img" src="img/po.gif"Curl barra">
+        <div class="ex-body">
+          <div class="ex-name">Curl con barras</div>
+          <div class="ex-detail">Bíceps largo y corto · de pie</div>
+          <div class="ex-tip">Codos pegados al cuerpo, sin balancear el torso</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--warning);color:white">6</div>
+        <img class="ex-img" src="img/ghh.gif"Curl martillo">
+        <div class="ex-body">
+          <div class="ex-name">Curl martillo con mancuernas</div>
+          <div class="ex-detail">Braquial y braquiorradial · agarre neutro</div>
+          <div class="ex-tip">Subir y bajar en 2 segundos cada fase</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+    </div>
+    <div class="tip-box"><p><strong>Consejo del día:</strong> La espalda se trabaja con la mente-músculo. Imagina que "aprietas" un lápiz entre tus omóplatos en cada repetición.</p></div>
+  </div>
+
+  <!-- DÍA 3 - Piernas -->
+  <div class="day-card" id="day-2">
+    <div class="day-header">
+      <div class="day-title">Día 3 — Piernas completas</div>
+      <div class="day-subtitle">Jueves · Tren inferior</div>
+      <div class="muscles">
+        <span class="muscle-tag tag-green">Cuádriceps</span>
+        <span class="muscle-tag tag-green">Isquiotibiales</span>
+        <span class="muscle-tag tag-green">Glúteos</span>
+        <span class="muscle-tag tag-amber">Pantorrillas</span>
+        <span class="muscle-tag tag-amber">Aductores</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-val">6</div><div class="stat-label">ejercicios</div></div>
+      <div class="stat"><div class="stat-val">~60</div><div class="stat-label">minutos</div></div>
+      <div class="stat"><div class="stat-val">2 min</div><div class="stat-label">descanso</div></div>
+    </div>
+
+    <div class="section-title">Calentamiento (5 min)</div>
+    <div class="exercise">
+      <div class="ex-num" style="background:var(--accent);color:white">C</div>
+      <img class="ex-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Calentamiento piernas">
+      <div class="ex-body">
+        <div class="ex-name">Sentadilla sin peso + movilidad de cadera</div>
+        <div class="ex-detail">20 repeticiones + rotaciones de cadera</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Trabajo principal</div>
+    <div class="exercise-list">
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">1</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sentadilla">
+        <div class="ex-body">
+          <div class="ex-name">Sentadilla con barra (o goblet con mancuerna)</div>
+          <div class="ex-detail">Rey de las piernas · cuádriceps, glúteos, isquios</div>
+          <div class="ex-tip">Rodillas alineadas con los pies, espalda recta</div>
+        </div>
+        <div class="ex-sets">4 × 10</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">2</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Peso muerto rumano">
+        <div class="ex-body">
+          <div class="ex-name">Peso muerto rumano</div>
+          <div class="ex-detail">Isquiotibiales y glúteos · bisagra de cadera</div>
+          <div class="ex-tip">Empujar las caderas hacia atrás, no agacharse</div>
+        </div>
+        <div class="ex-sets">4 × 10</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">3</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Prensa piernas">
+        <div class="ex-body">
+          <div class="ex-name">Prensa de piernas</div>
+          <div class="ex-detail">Cuádriceps sin carga en la espalda</div>
+          <div class="ex-tip">No bloquear las rodillas al extender completamente</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">4</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Zancadas">
+        <div class="ex-body">
+          <div class="ex-name">Zancadas (lunges) con mancuernas</div>
+          <div class="ex-detail">Glúteos y equilibrio · cada pierna</div>
+          <div class="ex-tip">Rodilla trasera cerca del suelo sin tocarlo</div>
+        </div>
+        <div class="ex-sets">3 × 10</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">5</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1571019613576-2b22c76fd955?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Curl femoral">
+        <div class="ex-body">
+          <div class="ex-name">Curl femoral en máquina</div>
+          <div class="ex-detail">Aislamiento de isquiotibiales</div>
+          <div class="ex-tip">Movimiento lento y controlado, no usar inercia</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--warning);color:white">6</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1587271930172-960b35e82df1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Pantorrillas">
+        <div class="ex-body">
+          <div class="ex-name">Elevaciones de pantorrilla de pie</div>
+          <div class="ex-detail">Gemelos y sóleo · en escalón o suelo</div>
+          <div class="ex-tip">Bajar hasta el estiramiento completo</div>
+        </div>
+        <div class="ex-sets">4 × 15</div>
+      </div>
+    </div>
+    <div class="tip-box"><p><strong>Consejo del día:</strong> El día de piernas es el más difícil pero el más importante. Los cuádriceps y glúteos son los músculos más grandes — más músculo = más metabolismo.</p></div>
+  </div>
+
+  <!-- DÍA 4 - Hombros, abdomen, glúteos -->
+  <div class="day-card" id="day-3">
+    <div class="day-header">
+      <div class="day-title">Día 4 — Hombros, abdomen y glúteos</div>
+      <div class="day-subtitle">Viernes · Empuje + Core</div>
+      <div class="muscles">
+        <span class="muscle-tag tag-blue">Deltoides</span>
+        <span class="muscle-tag tag-blue">Trapecio</span>
+        <span class="muscle-tag tag-green">Core / abdomen</span>
+        <span class="muscle-tag tag-green">Glúteo medio</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-val">7</div><div class="stat-label">ejercicios</div></div>
+      <div class="stat"><div class="stat-val">~55</div><div class="stat-label">minutos</div></div>
+      <div class="stat"><div class="stat-val">90s</div><div class="stat-label">descanso</div></div>
+    </div>
+
+    <div class="section-title">Calentamiento (5 min)</div>
+    <div class="exercise">
+      <div class="ex-num" style="background:var(--accent);color:white">C</div>
+      <img class="ex-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Calentamiento hombros">
+      <div class="ex-body">
+        <div class="ex-name">Rotaciones de hombro con banda o mancuerna ligera</div>
+        <div class="ex-detail">Activar manguito rotador antes de cargar</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Hombros</div>
+    <div class="exercise-list">
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--primary);color:white">1</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Press militar">
+        <div class="ex-body">
+          <div class="ex-name">Press militar con mancuernas (sentado)</div>
+          <div class="ex-detail">Deltoides anterior y lateral · hombro completo</div>
+          <div class="ex-tip">No arquear la espalda baja, núcleo activo</div>
+        </div>
+        <div class="ex-sets">4 × 10</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--primary);color:white">2</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1585778141080-3a21389256d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Elevaciones laterales">
+        <div class="ex-body">
+          <div class="ex-name">Elevaciones laterales con mancuernas</div>
+          <div class="ex-detail">Deltoides lateral · el que da anchura visual</div>
+          <div class="ex-tip">Codos ligeramente flexionados, no subir más de 90°</div>
+        </div>
+        <div class="ex-sets">4 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--primary);color:white">3</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1532384660750-887416ed8417?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Elevaciones frontales">
+        <div class="ex-body">
+          <div class="ex-name">Elevaciones frontales</div>
+          <div class="ex-detail">Deltoides anterior · alternado o simultáneo</div>
+          <div class="ex-tip">Subir hasta la altura del hombro, no más</div>
+        </div>
+        <div class="ex-sets">3 × 12</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--primary);color:white">4</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Encogimientos">
+        <div class="ex-body">
+          <div class="ex-name">Encogimientos con mancuernas (shrugs)</div>
+          <div class="ex-detail">Trapecio superior</div>
+          <div class="ex-tip">Mantener 1–2 segundos arriba, bajar lento</div>
+        </div>
+        <div class="ex-sets">3 × 15</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Core y glúteo medio</div>
+    <div class="exercise-list">
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">5</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1566241142559-00b0510be581?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Plancha">
+        <div class="ex-body">
+          <div class="ex-name">Plancha frontal</div>
+          <div class="ex-detail">Core completo · cadera neutra</div>
+          <div class="ex-tip">No dejar caer las caderas ni subirlas demasiado</div>
+        </div>
+        <div class="ex-sets">3 × 40s</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">6</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Abdominales">
+        <div class="ex-body">
+          <div class="ex-name">Abdominales en rueda (o crunch en polea)</div>
+          <div class="ex-detail">Recto abdominal y oblicuos</div>
+          <div class="ex-tip">Exhalar al contraer, movimiento controlado</div>
+        </div>
+        <div class="ex-sets">3 × 15</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">7</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1587271930172-960b35e82df1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Abducción cadera">
+        <div class="ex-body">
+          <div class="ex-name">Abducción de cadera con banda o máquina</div>
+          <div class="ex-detail">Glúteo medio · estabilidad y definición lateral</div>
+          <div class="ex-tip">Contraer el glúteo al final, bajar con control</div>
+        </div>
+        <div class="ex-sets">3 × 15</div>
+      </div>
+    </div>
+    <div class="tip-box"><p><strong>Consejo del día:</strong> El core fuerte protege tu espalda en todos los demás ejercicios. No lo saltes — es la base de todo.</p></div>
+  </div>
+
+  <!-- DESCANSO -->
+  <div class="day-card" id="day-4">
+    <div class="day-header">
+      <div class="day-title">Días de descanso</div>
+      <div class="day-subtitle">Miércoles, sábado y domingo</div>
+    </div>
+    <div class="rest-card" style="margin-bottom:16px">
+      <div class="rest-icon" aria-hidden="true">💤</div>
+      <div class="rest-title">El descanso también es entrenamiento</div>
+      <div class="rest-text">El músculo no crece en el gimnasio — crece mientras duermes y descansas. Sin recuperación, no hay progreso.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--accent);color:white">🚶</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1538688423522-7c4e2f92299f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Caminata">
+        <div class="ex-body">
+          <div class="ex-name">Caminata ligera o cardio suave</div>
+          <div class="ex-detail">20–30 min a paso moderado (opcional)</div>
+          <div class="ex-tip">Ayuda a la recuperación activa sin dañar el músculo</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--success);color:white">🧘</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Estiramientos">
+        <div class="ex-body">
+          <div class="ex-name">Estiramientos y movilidad</div>
+          <div class="ex-detail">10–15 min de estiramientos globales</div>
+          <div class="ex-tip">Pecho, espalda, caderas, isquiotibiales, hombros</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--warning);color:white">😴</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Dormir">
+        <div class="ex-body">
+          <div class="ex-name">Dormir 7–9 horas</div>
+          <div class="ex-detail">Prioridad máxima para principiantes</div>
+          <div class="ex-tip">El sueño es cuando se libera la hormona del crecimiento</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <div class="ex-num" style="background:var(--primary);color:white">💧</div>
+        <img class="ex-img" src="https://images.unsplash.com/photo-1523362628745-0c1001501097?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Hidratación">
+        <div class="ex-body">
+          <div class="ex-name">Hidratación y nutrición</div>
+          <div class="ex-detail">2–3 L de agua · proteína suficiente</div>
+          <div class="ex-tip">Meta: 1.6–2 g de proteína por kg de peso corporal</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:1.2rem"><p><strong>Distribución semanal sugerida:</strong> Lunes D1 · Martes D2 · Miércoles descanso · Jueves D3 · Viernes D4 · Sábado–Domingo descanso.</p></div>
+  </div>
+</div>
+
+<script>
+function showDay(n) {
+  document.querySelectorAll('.day-card').forEach((c, i) => c.classList.toggle('active', i === n));
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === n));
+}
+</script>
